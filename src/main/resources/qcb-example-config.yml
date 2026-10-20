@@ -1,0 +1,16 @@
+qcb:
+  token:
+  debugMode: false
+
+cli:
+  # 可填写原生 exe 的绝对路径；留空时查找 PATH 和 npm 全局安装目录。
+  executable: tencent-channel-cli
+  timeoutSeconds: 60
+  maxOutputBytes: 8388608
+  maxConcurrentProcesses: 4
+
+webserver:
+  port: 8728
+  maxThreads: 10
+  minThreads: 2
+  idleTimeout: 60000
