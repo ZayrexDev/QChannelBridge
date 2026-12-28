@@ -131,7 +131,13 @@ public class CliClient implements AutoCloseable {
                         validation ? "CLI rejected the request parameters; inspect data.cli."
                                 : "CLI operation failed; inspect data.cli. Complete login in the terminal if authorization expired.", result);
             }
-            stdin.get(1, TimeUnit.SECONDS);
+            try {
+                stdin.get(1, TimeUnit.SECONDS);
+            } catch (ExecutionException e) {
+                if (!(e.getCause() instanceof IOException)) {
+                    throw e;
+                }
+            }
             return result;
         } catch (IOException e) {
             throw new ApiException(ErrorCode.CLI_UNAVAILABLE, "Cannot start CLI; check cli.executable and install tencent-channel-cli-win32-x64");

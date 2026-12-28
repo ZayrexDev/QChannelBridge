@@ -11,6 +11,8 @@ import xyz.zcraft.qcb.config.AppConfig;
 import xyz.zcraft.qcb.exception.ApiException;
 
 import java.io.Closeable;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -45,7 +47,10 @@ public class WebServer implements Closeable {
                 final String token = conf.qcb().token();
                 if (token != null && !token.isBlank()) {
                     final String header = ctx.header("Authorization");
-                    if (header == null || !header.equals("Bearer " + token)) {
+                    final String expected = "Bearer " + token;
+                    if (header == null || !MessageDigest.isEqual(
+                            header.getBytes(StandardCharsets.UTF_8),
+                            expected.getBytes(StandardCharsets.UTF_8))) {
                         throw new ApiException(ErrorCode.UNAUTHORIZED);
                     }
                 }
